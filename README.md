@@ -6,14 +6,15 @@ I manage ISSUEs in https://github.com/ndxbn/ndxbn/issues .
 
 # Requirements
 
-- [GNU Stow](https://www.gnu.org/software/stow/) 2.4.1-2 or later
+- [Homebrew](https://brew.sh/)
 
 # Installation
 
 ```bash
 git clone https://github.com/ndxbn/dotfiles ~/dotfiles
 pushd ~/dotfiles
-./INSTALL.sh
+brew bundle
+./INSTALL.bash
 popd
 ```
 
