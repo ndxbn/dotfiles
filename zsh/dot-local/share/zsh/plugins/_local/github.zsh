@@ -3,6 +3,18 @@ alias ghls="gh repo list --json nameWithOwner --jq '.[].nameWithOwner' --no-arch
 alias ghg="ghq get -p --parallel --clean-bare"
 alias ghu="ghq list | ghq get --update --parallel --silent"
 
+eachgh() {
+	(( $# )) || return 2
+	local repos repo
+	local failed=0
+	repos=$(ghq list --full-path --vcs git) || return
+	[[ -n "$repos" ]] || return 0
+	for repo in "${(@f)repos}"; do
+		git -C "$repo" "$@" || failed=1
+	done
+	return "$failed"
+}
+
 ## cdgh
 ### reason to NOT "ghcd", this command may not use GitHub API if not need.
 cdgh() {
