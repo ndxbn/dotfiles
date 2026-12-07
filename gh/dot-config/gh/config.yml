@@ -9,6 +9,8 @@ aliases:
     followers: api /user/followers --paginate
     favs: api /user/starred --paginate
     enterprise: api graphql -f query="{enterprise(slug:\"$1\"){name slug id createdAt updatedAt description readme websiteUrl url}}" --jq ".data.enterprise"
-# co: pr checkout # You may use `ghq get` instead of `gh pr checkout`
+    enterprise-orgs: api graphql --paginate -f query="query($endCursor:String){enterprise(slug:\"$1\"){organizations(first:100,after:$endCursor){pageInfo{hasNextPage endCursor}nodes{login}}}}" --jq ".data.enterprise.organizations.nodes[].login"
+    enterprise-members: api graphql --paginate -f query="query($endCursor:String){enterprise(slug:\"$1\"){members(first:100,after:$endCursor){pageInfo{hasNextPage endCursor}nodes{... on User{login}... on EnterpriseUserAccount{login}}}}}" --jq ".data.enterprise.members.nodes[].login // empty"
+    # co: pr checkout # You may use `ghq get` instead of `gh pr checkout`
 http_unix_socket:
 browser:
