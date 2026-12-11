@@ -20,7 +20,7 @@ jobs:
         pushd dotfiles
         brew bundle
         popd
-    - name: Run Install.sh
+    - name: Run INSTALL.bash
       run: |
         pushd dotfiles
         echo "-vv" >> .stowrc

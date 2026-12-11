@@ -1,3 +1,4 @@
+brew "apm"
 brew "awscli"
 brew "bat"
 brew "coreutils"

@@ -5,7 +5,7 @@ setopt pushd_silent
 
 # Filesystem Hierarchy
 ## Load XDG Definitions (Single Source of Truth)
-if [[ -f "{$HOME}/.config/shell/xdg.env.sh" ]]; then
+if [[ -f "${HOME}/.config/shell/xdg.env.sh" ]]; then
 	source "${HOME}/.config/shell/xdg.env.sh"
 fi
 ## Always use Local Workspaces
@@ -69,6 +69,8 @@ export LANG="en_US.UTF-8"
 # ENVs for Runtimes
 export ENV="development"
 export NODE_ENV="development"
+# PHP_ENV is application-specific; set it per project instead of here.
+export PHP_INI_SCAN_DIR=":${XDG_CONFIG_HOME}/php/conf.d"
 
 # CLI Tools default settings
 ## AWS CLI

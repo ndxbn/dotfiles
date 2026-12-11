@@ -23,6 +23,10 @@ mkdir -p "${XDG_CONFIG_HOME}" \
 # shellcheck disable=SC2035
 stow */
 
+# ensure global Agent Package Manager config
+mkdir -p "${HOME}/.apm"
+[[ -f "${HOME}/.apm/apm.yml" ]] || cp apm-global.yml "${HOME}/.apm/apm.yml"
+
 # install ssh-config
 ## make .ssh directory if not exist
 [[ -d ${HOME}/.ssh ]] || mkdir "${HOME}/.ssh" && chmod 700 "${HOME}/.ssh"
