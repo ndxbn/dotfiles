@@ -36,7 +36,8 @@ prompt_ndxbn_precmd() {
 		fi
 	fi
 
-	RPROMPT="${rline1}"
+	#RPROMPT="${rline1}"
+	local line1_4="vcs:${rline1:-x}"
 
 	# PROMPT
 	# authority とかの用語は、 RFC3986 の ABNF を参照
@@ -52,8 +53,7 @@ prompt_ndxbn_precmd() {
 	local line1_3="AWS:${AWS_PROFILE:-x}"
 	local line2='%(?.%# .%B%F{red}%#%f%b )'
 
-	PROMPT="${line1_1}  ${line1_2}  ${line1_3}
-${line2}"
+	PROMPT="${line1_1}  ${line1_2}  ${line1_3}  ${line1_4}"$'\n'"${line2}"
 }
 
 prompt_ndxbn_setup "$@"

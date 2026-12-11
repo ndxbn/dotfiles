@@ -1,6 +1,6 @@
 # GitHub tools
 alias ghls="gh repo list --json nameWithOwner --jq '.[].nameWithOwner' --no-archived"
-alias ghg="ghq get -p --parallel --clean-bare"
+alias ghg="ghq get -p --parallel"
 alias ghu="ghq list | ghq get --update --parallel --silent"
 
 eachgh() {
